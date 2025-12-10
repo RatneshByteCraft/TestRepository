@@ -127,10 +127,10 @@ stages:
       ${{ else }}:
         androidApiLevels: [ 30 ]
         iosVersions: [ '18.4' ]
-      ${{ if or(parameters.UseProvisionator, eq(variables['internalProvisioning'],'true') ) }}:
-        skipProvisioning: false
-      ${{ else }}:  
-        skipProvisioning: true
+      # Simple approach: just negate UseProvisionator (same as device-tests.yml)
+      # When UseProvisionator=true, not(true)=false, so skipProvisioning=false (provisioning runs)
+      # When UseProvisionator=false, not(false)=true, so skipProvisioning=true (provisioning skipped)
+      skipProvisioning: ${{ not(parameters.UseProvisionator) }}
       projects:
         - name: controls
           desc: Controls
